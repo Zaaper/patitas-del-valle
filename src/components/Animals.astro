@@ -1,0 +1,45 @@
+---
+import { Picture } from 'astro:assets';
+import animalesDelValle from '../assets/images/animales-del-valle.jpg';
+import Icon from './Icon.astro';
+const animals = [
+  { name: 'Perros', icon: 'dog', tone: 'cream' },
+  { name: 'Gatos', icon: 'cat', tone: 'clay' },
+  { name: 'Caballos', icon: 'horse', tone: 'green' },
+  { name: 'Cerdos', icon: 'pig', tone: 'sand' },
+  { name: 'Otros animales', icon: 'other', tone: 'cream' },
+];
+---
+
+<section class="section animals" aria-labelledby="animals-title">
+  <div class="container animals-layout">
+    <div class="section-heading animals__heading" data-reveal="up">
+      <div>
+        <p class="kicker">Atención multiespecie</p>
+        <h2 id="animals-title">Animales del hogar y del campo</h2>
+      </div>
+      <p>El valle convive con muchas especies. Nuestro servicio móvil busca acercar la atención veterinaria a esa realidad.</p>
+    </div>
+    <figure class="animals__portrait" data-reveal="scale">
+      <Picture
+        src={animalesDelValle}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[360, 560, 735]}
+        sizes="(min-width: 980px) 40vw, (min-width: 620px) 560px, calc(100vw - 32px)"
+        alt="Ilustración de un perro, un gato, un caballo, un cerdo y bovinos, representando los animales del hogar y del campo que atendemos."
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div class="animals-grid">
+      {animals.map((animal, index) => (
+        <article class:list={['animal-card', `animal-card--${animal.tone}`]} data-reveal="up" data-reveal-delay={index * 80}>
+          <span class="animal-card__line" aria-hidden="true"></span>
+          <Icon name={animal.icon} size={52} />
+          <h3>{animal.name}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

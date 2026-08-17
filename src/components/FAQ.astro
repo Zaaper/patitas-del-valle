@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="section faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div class="faq__intro" data-reveal="left">
+      <p class="kicker">Antes de escribirnos</p>
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <p>Estas respuestas entregan información general. Para evaluar a un animal necesitamos conocer su situación particular.</p>
+      <div class="faq__note"><Icon name="clock" size={24} /><p><strong>¿Es una urgencia?</strong><br />Llama o escribe de inmediato. Estamos disponibles 24/7.</p></div>
+    </div>
+    <div class="faq-list">
+      {site.faqs.map((faq, index) => (
+        <details class="faq-item" open={index === 0} data-reveal="up" data-reveal-delay={index * 55}>
+          <summary><span>{faq.question}</span><span class="faq-item__icon"><Icon name="chevron" size={20} /></span></summary>
+          <div class="faq-item__answer"><p>{faq.answer}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { phoneHref, site, whatsappHref } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand" data-reveal="up">
+      <a href="#inicio" aria-label="Volver al inicio"><img src="/assets/brand/final/svg/patitas-del-valle-horizontal-claro.svg" alt="Patitas del Valle, Veterinaria Móvil" width="1682" height="935" /></a>
+      <p>Atención veterinaria móvil, cercana y responsable para el Valle de Cabildo.</p>
+    </div>
+    <nav aria-label="Navegación del pie de página" data-reveal="up" data-reveal-delay="100">
+      <h2>Explorar</h2>
+      {site.nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+      <span class="footer__future-link" aria-label="Acceso privado, disponible próximamente">Acceso privado <small>Próximamente</small></span>
+    </nav>
+    <div class="footer__contact" data-reveal="up" data-reveal-delay="200">
+      <h2>Contacto</h2>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={19} /> {site.phoneDisplay}</a>
+      <a href={phoneHref}><Icon name="phone" size={19} /> {site.phoneDisplay}</a>
+      <p><Icon name="pin" size={19} /> {site.coverage}<br /><span>Salida desde {site.base}</span></p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {new Date().getFullYear()} Patitas del Valle. Todos los derechos reservados.</p>
+    <p>La información del sitio no sustituye una evaluación veterinaria.</p>
+  </div>
+</footer>

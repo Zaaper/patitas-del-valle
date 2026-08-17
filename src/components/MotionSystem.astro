@@ -1,0 +1,56 @@
+<script>
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const forcedReducedMotion = new URLSearchParams(window.location.search).get('motion') === 'reduce';
+  const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  const headerSentinel = document.querySelector<HTMLElement>('[data-header-sentinel]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const motionAllowed = !reduceMotion.matches && !forcedReducedMotion;
+
+  if (forcedReducedMotion) root.classList.add('reduced-motion-test');
+
+  revealTargets.forEach((element) => {
+    const delay = Number(element.dataset.revealDelay || 0);
+    element.style.setProperty('--reveal-delay', `${Math.min(delay, 480)}ms`);
+  });
+
+  if (motionAllowed && 'IntersectionObserver' in window) {
+    root.classList.add('motion-ready');
+  } else {
+    revealTargets.forEach((element) => element.classList.add('is-revealed'));
+    hero?.classList.add('is-entered');
+    root.classList.add('hero-complete');
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const element = entry.target as HTMLElement;
+
+        if (element === headerSentinel) {
+          const hasScrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          header?.classList.toggle('is-scrolled', hasScrolledPast);
+          return;
+        }
+
+        if (!entry.isIntersecting) return;
+        element.classList.add('is-revealed');
+        if (element.classList.contains('process-step')) {
+          element.closest('.process-grid')?.classList.add('is-line-revealed');
+        }
+        observer.unobserve(element);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+
+    revealTargets.forEach((element) => observer.observe(element));
+    if (headerSentinel) observer.observe(headerSentinel);
+  }
+
+  if (motionAllowed && hero) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => hero.classList.add('is-entered'));
+    });
+    window.setTimeout(() => root.classList.add('hero-complete'), 1150);
+  }
+</script>

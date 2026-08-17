@@ -1,0 +1,29 @@
+---
+import { whatsappHref } from '../data/site';
+import ButtonLink from './ButtonLink.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="section coverage" id="cobertura" aria-labelledby="coverage-title">
+  <div class="container coverage__grid">
+    <div class="coverage__content" data-reveal="left">
+      <p class="kicker kicker--light">Cobertura rural</p>
+      <h2 id="coverage-title">Recorremos el Valle de Cabildo para estar cerca</h2>
+      <p>Trabajamos desde La Viña y atendemos solicitudes en todas las localidades del Valle de Cabildo.</p>
+      <p class="coverage__detail"><Icon name="pin" size={20} /> Al contactarnos, comparte tu localidad y una referencia de acceso.</p>
+      <ButtonLink href={whatsappHref} label="Compartir mi ubicación" icon="whatsapp" external />
+    </div>
+    <div class="valley-map" role="img" aria-label="Representación decorativa de la cobertura, no un mapa geográfico exacto; muestra La Viña como punto de partida y recorridos hacia todo el Valle de Cabildo" data-reveal="right">
+      <div class="valley-map__sun"></div>
+      <div class="valley-map__mountains valley-map__mountains--far"></div>
+      <div class="valley-map__mountains valley-map__mountains--near"></div>
+      <div class="valley-map__road"></div>
+      <div class="map-pin map-pin--base"><span></span><strong>La Viña</strong><small>Punto de partida</small></div>
+      <div class="map-pin map-pin--north"><span></span><strong>Todo el valle</strong></div>
+      <div class="map-pin map-pin--south"><span></span><strong>Donde estés</strong></div>
+      <span class="map-tree map-tree--1"></span>
+      <span class="map-tree map-tree--2"></span>
+      <span class="map-tree map-tree--3"></span>
+    </div>
+  </div>
+</section>

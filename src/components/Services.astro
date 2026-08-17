@@ -1,0 +1,29 @@
+---
+import { site, whatsappHref } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="section services" id="servicios" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-heading section-heading--split" data-reveal="up">
+      <div>
+        <p class="kicker">Atención donde la necesitas</p>
+        <h2 id="services-title">Servicios pensados para la vida en el valle</h2>
+      </div>
+      <p>Coordinamos cada solicitud de forma directa, considerando la especie, lo que está ocurriendo y el lugar donde se encuentra el animal.</p>
+    </div>
+    <div class="services-grid">
+      {site.services.map((service, index) => (
+        <article class:list={['service-card', index === 0 && 'service-card--featured']} data-reveal="up" data-reveal-delay={index * 80}>
+          <div class="service-card__top">
+            <span class="service-card__icon"><Icon name={service.icon} size={28} /></span>
+            <span class="service-card__number">0{index + 1}</span>
+          </div>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <Icon name="arrow" size={17} /></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

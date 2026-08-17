@@ -1,0 +1,11 @@
+---
+import { phoneHref, site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<aside class="emergency-bar" aria-label="Información de urgencias" data-header-sentinel>
+  <div class="container emergency-bar__inner">
+    <p><span class="pulse" aria-hidden="true"></span>Urgencias veterinarias 24/7 en todo el Valle de Cabildo</p>
+    <a href={phoneHref} aria-label={`Llamar al ${site.phoneDisplay}`}><Icon name="phone" size={17} /> Llamar ahora</a>
+  </div>
+</aside>

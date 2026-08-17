@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+const values = [
+  { title: 'Cercanía', text: 'Escuchamos y explicamos con un lenguaje claro.' },
+  { title: 'Confianza', text: 'Comunicación directa en cada etapa de la atención.' },
+  { title: 'Compromiso con el territorio', text: 'Conocemos la vida rural y sus distancias.' },
+  { title: 'Bienestar animal', text: 'Actuamos con responsabilidad y respeto.' },
+];
+---
+
+<section class="section about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <!-- Esta ilustración será reemplazada por una fotografía real autorizada de una atención veterinaria. -->
+    <div class="about__mark" aria-hidden="true" data-reveal="left">
+      <div class="about__ring"></div>
+      <img src="/assets/brand/final/svg/patitas-del-valle-isotipo.svg" alt="" width="465" height="459" />
+      <p>Del valle<br />para el valle</p>
+    </div>
+    <div class="about__content">
+      <div data-reveal="up">
+      <p class="kicker">Sobre Patitas del Valle</p>
+      <h2 id="about-title">Un equipo pequeño, presente y comprometido</h2>
+      <p class="about__lead">Somos un pequeño equipo veterinario que conoce la realidad del valle y la importancia de poder atender a cada animal en su propio entorno. Trabajamos con cercanía, responsabilidad y comunicación directa.</p>
+      </div>
+      <div class="values-grid">
+        {values.map((value, index) => (
+          <article class="value-item" data-reveal="up" data-reveal-delay={index * 90}>
+            <Icon name="check" size={21} />
+            <div><h3>{value.title}</h3><p>{value.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

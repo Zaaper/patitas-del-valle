@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Veterinaria móvil en el Valle de Cabildo | Patitas del Valle',
+  description = 'Atención veterinaria móvil para animales del hogar y del campo en todo el Valle de Cabildo. Urgencias disponibles 24/7.',
+} = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'VeterinaryCare',
+  name: site.shortName,
+  description,
+  telephone: site.phoneNumber,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: `${site.coverage}, Chile`,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.base,
+    addressRegion: 'Valparaíso',
+    addressCountry: 'CL',
+  },
+  openingHours: 'Mo-Su 00:00-24:00',
+};
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#195343" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="veterinaria móvil, veterinaria Cabildo, urgencias veterinarias, Valle de Cabildo, veterinaria a domicilio, veterinaria rural" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Patitas del Valle, veterinaria móvil en el Valle de Cabildo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

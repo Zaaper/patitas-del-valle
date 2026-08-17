@@ -1,0 +1,25 @@
+---
+import { phoneHref, site, whatsappHref } from '../data/site';
+import ButtonLink from './ButtonLink.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact__panel" data-reveal="up">
+    <div class="contact__decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="contact__content">
+      <p class="kicker kicker--light">Estamos para ayudarte</p>
+      <h2 id="contact-title">¿Necesitas atención veterinaria?</h2>
+      <p>Cuéntanos qué ocurre, qué animal necesita atención y en qué localidad te encuentras.</p>
+      <div class="contact__actions">
+        <ButtonLink href={whatsappHref} label="Escribir por WhatsApp" icon="whatsapp" external />
+        <ButtonLink href={phoneHref} label="Llamar ahora" icon="phone" variant="ghost" />
+      </div>
+    </div>
+    <div class="contact__facts">
+      <div><Icon name="clock" size={25} /><p><strong>{site.hours}</strong><span>Todos los días</span></p></div>
+      <div><Icon name="valley" size={25} /><p><strong>{site.coverage}</strong><span>Salida desde {site.base}</span></p></div>
+      <div><Icon name="multi" size={25} /><p><strong>Atención multiespecie</strong><span>Hogar y campo</span></p></div>
+    </div>
+  </div>
+</section>

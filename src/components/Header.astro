@@ -1,0 +1,74 @@
+---
+import { site, whatsappHref } from '../data/site';
+import ButtonLink from './ButtonLink.astro';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="#inicio" aria-label="Patitas del Valle, ir al inicio">
+      <img src="/assets/brand/final/svg/patitas-del-valle-horizontal.svg" alt="Patitas del Valle — Veterinaria Móvil" width="1682" height="935" />
+    </a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <ButtonLink class="header__cta" href={whatsappHref} label="Escribir por WhatsApp" icon="whatsapp" external />
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span data-menu-icon><Icon name="menu" size={25} /></span>
+      <span data-close-icon hidden><Icon name="close" size={25} /></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+    <nav class="container" aria-label="Navegación móvil">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <ButtonLink href={whatsappHref} label="Escribir por WhatsApp" icon="whatsapp" external />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const menuIcon = document.querySelector<HTMLElement>('[data-menu-icon]');
+  const closeIcon = document.querySelector<HTMLElement>('[data-close-icon]');
+
+  if (header && button && menu && menuIcon && closeIcon) {
+    const focusable = () => Array.from(menu.querySelectorAll<HTMLElement>('a, button'));
+    const close = (restoreFocus = true) => {
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Abrir menú');
+      menu.hidden = true;
+      menuIcon.hidden = false;
+      closeIcon.hidden = true;
+      document.body.classList.remove('menu-open');
+      if (restoreFocus) button.focus();
+    };
+    const open = () => {
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Cerrar menú');
+      menu.hidden = false;
+      menuIcon.hidden = true;
+      closeIcon.hidden = false;
+      document.body.classList.add('menu-open');
+      requestAnimationFrame(() => focusable()[0]?.focus());
+    };
+
+    button.addEventListener('click', () => button.getAttribute('aria-expanded') === 'true' ? close(false) : open());
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) close(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') close();
+      if (event.key === 'Tab' && button.getAttribute('aria-expanded') === 'true') {
+        const items = focusable();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); button.focus(); }
+        if (!event.shiftKey && document.activeElement === button) { event.preventDefault(); first?.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); button.focus(); }
+      }
+    });
+    window.matchMedia('(min-width: 980px)').addEventListener('change', (event) => { if (event.matches) close(false); });
+  }
+</script>

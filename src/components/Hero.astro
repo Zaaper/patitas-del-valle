@@ -1,0 +1,37 @@
+---
+import { phoneHref, whatsappHref } from '../data/site';
+import ButtonLink from './ButtonLink.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow" data-hero-step="1"><Icon name="vehicle" size={18} /> Veterinaria móvil · Valle de Cabildo</p>
+      <h1 id="hero-title" data-hero-step="2">Cuidado veterinario que llega <em>hasta donde estás</em></h1>
+      <p class="hero__lead" data-hero-step="3">Cuidamos a los animales que forman parte de tu hogar y de tu campo, en todo el Valle de Cabildo. Disponibles para urgencias las 24 horas.</p>
+      <div class="hero__actions" data-hero-step="4">
+        <ButtonLink href={whatsappHref} label="Solicitar atención por WhatsApp" icon="whatsapp" external />
+        <ButtonLink href={phoneHref} label="Llamar ahora" icon="phone" variant="secondary" />
+      </div>
+      <p class="hero__note" data-hero-step="4"><Icon name="pin" size={18} /> Salimos desde La Viña y recorremos todo el valle.</p>
+    </div>
+
+    <div class="hero-visual" aria-label="Representación del Valle de Cabildo y los animales que atendemos" data-hero-visual>
+      <div class="sun" aria-hidden="true"></div>
+      <div class="hero-badge">
+        <span>Atención</span><strong>24/7</strong><span>en terreno</span>
+      </div>
+      <div class="animal-chip animal-chip--dog"><Icon name="dog" size={27} /><span>Perros</span></div>
+      <div class="animal-chip animal-chip--cat"><Icon name="cat" size={27} /><span>Gatos</span></div>
+      <div class="animal-chip animal-chip--horse"><Icon name="horse" size={29} /><span>Caballos</span></div>
+      <div class="hero-mark">
+        <img src="/assets/brand/final/svg/patitas-del-valle-circular.svg" alt="Logo circular Patitas del Valle" width="1254" height="1254" />
+      </div>
+      <div class="landscape landscape--back" aria-hidden="true"></div>
+      <div class="landscape landscape--front" aria-hidden="true"></div>
+      <div class="route" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="hero-visual__caption"><Icon name="multi" size={20} /> Hogar y campo</p>
+    </div>
+  </div>
+</section>

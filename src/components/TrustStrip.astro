@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+const items = [
+  { icon: 'clock', title: 'Urgencias 24/7', text: 'Todos los días' },
+  { icon: 'vehicle', title: 'Atención móvil', text: 'Vamos hasta tu ubicación' },
+  { icon: 'valley', title: 'Todo el valle', text: 'Desde La Viña' },
+  { icon: 'multi', title: 'Multiespecie', text: 'Hogar y campo' },
+];
+---
+
+<section class="trust-strip" aria-label="Razones para confiar">
+  <div class="container trust-grid">
+    {items.map((item) => (
+      <article class="trust-item">
+        <span class="trust-item__icon"><Icon name={item.icon} size={25} /></span>
+        <div><h2>{item.title}</h2><p>{item.text}</p></div>
+      </article>
+    ))}
+  </div>
+</section>

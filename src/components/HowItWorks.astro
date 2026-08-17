@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'message', title: 'Escríbenos o llámanos', text: 'Estamos disponibles para recibir tu solicitud y escucharte.' },
+  { icon: 'pin', title: 'Cuéntanos qué ocurre', text: 'Indica la especie, lo que observas y comparte tu ubicación.' },
+  { icon: 'vehicle', title: 'Vamos hasta el animal', text: 'Coordinamos el traslado y llegamos al lugar para realizar la atención.' },
+];
+---
+
+<section class="section process" id="como-funciona" aria-labelledby="process-title">
+  <div class="container process__panel">
+    <div class="section-heading section-heading--center" data-reveal="up">
+      <p class="kicker">Simple, directo y acompañado</p>
+      <h2 id="process-title">¿Cómo funciona la atención móvil?</h2>
+      <p>Con tres pasos podemos comprender la situación y organizar la visita.</p>
+    </div>
+    <ol class="process-grid">
+      {steps.map((step, index) => (
+        <li class="process-step" data-reveal="process" data-reveal-delay={index * 120}>
+          <span class="process-step__number">{index + 1}</span>
+          <span class="process-step__icon"><Icon name={step.icon} size={32} /></span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="process__reassurance" data-reveal="up" data-reveal-delay="300"><Icon name="check" size={19} /> Si es una urgencia, comunícate de inmediato. Te orientaremos con prudencia mientras coordinamos.</p>
+  </div>
+</section>

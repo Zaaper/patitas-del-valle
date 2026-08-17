@@ -1,0 +1,46 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  label?: string;
+}
+
+const { name, size = 24, label } = Astro.props;
+const common = {
+  width: size,
+  height: size,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': 1.8,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  'aria-hidden': label ? undefined : 'true',
+  role: label ? ('img' as const) : undefined,
+} as const;
+---
+
+<svg {...common} class="icon">
+  {label && <title>{label}</title>}
+  {name === 'phone' && <><path d="M5 4h3l1.5 4-2 1.5a15 15 0 0 0 7 7L16 14l4 1.5v3A1.5 1.5 0 0 1 18.5 20C10.5 19.5 4.5 13.5 4 5.5A1.5 1.5 0 0 1 5 4Z" /></>}
+  {name === 'whatsapp' && <><path d="M20 11.6a8 8 0 0 1-11.9 7L4 19.8l1.2-4A8 8 0 1 1 20 11.6Z" /><path d="M8.2 8.3c.4 3 2.2 4.9 5.4 5.5l1.1-1.4 2 .9c-.3 1.6-1.4 2.5-2.8 2.4-3.6-.3-6.4-3-6.7-6.6-.1-1.3.8-2.4 2.3-2.8l1 2-1.3 1Z" /></>}
+  {name === 'clock' && <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></>}
+  {name === 'vehicle' && <><path d="M3 15V9l2-3h10l3 3h2v6" /><path d="M5 15h12M7 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM15 6v3H5" /></>}
+  {name === 'valley' && <><path d="M2 18 8 8l3 5 3-3 8 8" /><path d="M3 20c4-3 7-3 10 0 3-3 5-3 8 0" /></>}
+  {name === 'multi' && <><circle cx="7" cy="7" r="2" /><circle cx="17" cy="7" r="2" /><circle cx="12" cy="5" r="2" /><path d="M8 17c0-3 1.7-5 4-5s4 2 4 5c0 2-1.5 3-4 2-2.5 1-4 0-4-2Z" /></>}
+  {name === 'siren' && <><path d="M7 15V9a5 5 0 0 1 10 0v6M5 18h14M4 5 2 3m18 2 2-2M12 2V0" /></>}
+  {name === 'companions' && <><path d="M6 20v-6l-2-3 1-5 3 2h3l3-2 1 5-2 3v6" /><path d="M8 13h.01M12 13h.01M9 16h2M16 20v-5l-1-2 1-4 2 2h2l2-2 1 4-2 2v5" /></>}
+  {name === 'horse' && <><path d="M5 20v-8l2-5 6-3 5 2-3 2 2 4-4 2v6M8 9l5 2M9 20v-5M16 20v-6" /></>}
+  {name === 'followup' && <><path d="M5 12a7 7 0 1 0 2-5" /><path d="M5 4v5h5M9 12l2 2 4-5" /></>}
+  {name === 'message' && <><path d="M4 5h16v11H9l-5 4Z" /><path d="M8 9h8M8 12h5" /></>}
+  {name === 'pin' && <><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></>}
+  {name === 'check' && <><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></>}
+  {name === 'arrow' && <><path d="M5 12h14m-5-5 5 5-5 5" /></>}
+  {name === 'dog' && <><path d="M7 8 4 5 3 10l2 3v7h14v-7l2-3-1-5-3 3H7Z" /><path d="M9 13h.01M15 13h.01M10 16h4M12 16v2" /></>}
+  {name === 'cat' && <><path d="M5 9V4l4 3h6l4-3v5c1 2 1 7-1 9-3 2-9 2-12 0-2-2-2-7-1-9Z" /><path d="M9 12h.01M15 12h.01M10 15h4M3 14h4M17 14h4" /></>}
+  {name === 'pig' && <><path d="M5 8 3 5v7c0 5 3 8 9 8s9-3 9-8V5l-3 3" /><path d="M8 8h8M8 13h.01M16 13h.01" /><ellipse cx="12" cy="16" rx="3" ry="2" /></>}
+  {name === 'other' && <><path d="M12 20c5 0 8-3 8-8s-3-8-8-8-8 3-8 8 3 8 8 8Z" /><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 2-2.3 2.2-2.3 4M12 17h.01" /></>}
+  {name === 'menu' && <><path d="M4 7h16M4 12h16M4 17h16" /></>}
+  {name === 'close' && <><path d="m6 6 12 12M18 6 6 18" /></>}
+  {name === 'chevron' && <><path d="m8 10 4 4 4-4" /></>}
+</svg>
